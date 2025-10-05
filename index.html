@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para o meu bem</title>
+
+  <!-- Fonte arcade estilo retrô -->
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+  <style>
+    /* ======================== ESTILO GERAL ======================== */
+    body {
+      background-color: #2c0000;
+      color: #ffcccc;
+      font-family: 'Press Start 2P', cursive;
+      text-align: center;
+      padding: 30px;
+      line-height: 1.6;
+    }
+
+    h1 {
+      color: #ff4d4d;
+      margin-bottom: 40px;
+      font-size: 18px;
+    }
+
+    .carta {
+      max-width: 900px;
+      margin: 0 auto;
+      font-size: 14px;
+      background: rgba(255, 77, 77, 0.1);
+      padding: 25px;
+      border: 2px solid #ff4d4d;
+      border-radius: 15px;
+      text-align: left;
+      line-height: 1.8;
+    }
+
+    .pergunta {
+      font-size: 14px;
+      margin-top: 30px;
+      margin-bottom: 20px;
+      color: #ff9999;
+      text-align: center;
+    }
+
+    .botoes {
+      margin-top: 25px;
+      position: relative;
+      height: 120px;
+    }
+
+    button {
+      font-family: 'Press Start 2P', cursive;
+      padding: 15px 30px;
+      font-size: 12px;
+      border: none;
+      cursor: pointer;
+      border-radius: 10px;
+      margin: 10px;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    #sim {
+      background-color: #ff4d4d;
+      color: white;
+      position: relative;
+      z-index: 5;
+    }
+
+    #sim:hover {
+      background-color: #ff1a1a;
+      transform: scale(1.1);
+    }
+
+    #nao {
+      background-color: #660000;
+      color: #ffcccc;
+      position: absolute;
+      z-index: 10;
+    }
+
+    #mensagem {
+      margin-top: 40px;
+      font-size: 14px;
+      color: #ffcccc;
+      display: none;
+      text-align: center;
+    }
+
+    #mensagem-nao {
+      margin-top: 40px;
+      font-size: 14px;
+      color: #ff9999;
+      display: none;
+      text-align: center;
+    }
+
+    /* ======================== DETALHES ======================== */
+    .decoracao {
+      margin: 40px 0;
+      font-size: 10px;
+      color: #ff4d4d;
+    }
+
+    footer {
+      margin-top: 60px;
+      font-size: 10px;
+      color: #442222;
+    }
+  </style>
+</head>
+<body>
+  <!-- ======================== TÍTULO ======================== -->
+  <h1>Para o meu bem:</h1>
+
+  <!-- ======================== CARTA ======================== -->
+  <div class="carta">
+    <p>Oi, meu bem.</p>
+    <p>
+      Eu nunca escrevi uma carta na vida, então como é a primeira vez, pode ser que fique muito ruim,
+      mas desde o dia que eu conheci você, eu só penso em você. Eu só penso em você, eu só penso em ficar
+      perto de você, porque eu quero muito você.
+    </p>
+    <p>
+      Eu adoro escutar o som da sua voz e principalmente o som da sua risada, e gosto de absolutamente tudo
+      que gira em torno de você. Eu sei que eu tenho algumas dificuldades e disfunções, e algumas coisas que
+      não são tão legais, porque eu não sou perfeito, eu nem quero ser, mas eu quero ser seu, porque a pessoa
+      que eu quero ser é a pessoa que do seu lado fica muito mais fácil de eu ser.
+    </p>
+    <p>
+      Você deixou a minha vida muito mais colorida, mesmo que em poucos dias, faz o meu coração acelerar e
+      a minha barriga ficar gelada. Eu não gosto muito de correr atrás das pessoas, na verdade isso me deixa
+      um pouco apavorado. E eu nunca nem tinha feito isso na minha vida, então... É a primeira vez que eu
+      peço pra alguém ficar.
+    </p>
+    <p>
+      Mas... fica.
+    </p>
+    <p>
+      <em>
+        “Eu nunca usei o Joaquim como uma válvula de escape ou um motivo pra você me querer.
+        Porque na verdade ver o amor que você tem por ele só me dá mais motivo pra eu querer você.
+        Eu te acho muito forte. Muito foda, muito incrível. E absolutamente cada detalhe em você faz com que
+        eu fique completamente apaixonado. Você me monta, desmonta e remonta da forma que você quiser.
+        E faz com que eu fique totalmente vulnerável pra você. Porque é só você que eu quero.
+        Eu quero viver vocês.”
+      </em>
+    </p>
+  </div>
+
+  <!-- ======================== PERGUNTA ======================== -->
+  <div class="pergunta">Você aceita?</div>
+
+  <!-- ======================== BOTÕES ======================== -->
+  <div class="botoes">
+    <button id="sim">Sim</button>
+    <button id="nao">Não</button>
+  </div>
+
+  <!-- ======================== MENSAGEM SIM ======================== -->
+  <div id="mensagem">
+    BB // Tim Bernardes.
+  </div>
+
+  <!-- ======================== MENSAGEM NÃO ======================== -->
+  <div id="mensagem-nao">
+    Você deveria tentar clicar em outra opção.
+  </div>
+
+  <!-- ======================== SCRIPTS ======================== -->
+  <script>
+    const sim = document.getElementById("sim");
+    const nao = document.getElementById("nao");
+    const mensagem = document.getElementById("mensagem");
+    const mensagemNao = document.getElementById("mensagem-nao");
+
+    // Quando clicar em "Sim"
+    sim.addEventListener("click", () => {
+      mensagem.style.display = "block";
+      mensagemNao.style.display = "none";
+    });
+
+    // Botão "Não" foge do mouse
+    nao.addEventListener("mouseover", () => {
+      const x = Math.floor(Math.random() * (window.innerWidth - nao.offsetWidth));
+      const y = Math.floor(Math.random() * (window.innerHeight - nao.offsetHeight));
+      nao.style.left = x + "px";
+      nao.style.top = y + "px";
+    });
+
+    // Quando clicar em "Não"
+    nao.addEventListener("click", () => {
+      mensagemNao.style.display = "block";
+      mensagem.style.display = "none";
+    });
+  </script>
+
+  <!-- ======================== RODAPÉ ======================== -->
+  <footer>
+    Feito com ❤️ que é seu
+  </footer>
+</body>
+</html>
